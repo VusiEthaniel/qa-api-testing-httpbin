@@ -1,0 +1,87 @@
+{
+  "info": {
+    "_postman_id": "9132e656-5394-4b13-b925-ecbfbf244f1a",
+    "name": "HTTPBin API Testing – QA Portfolio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46275516",
+    "_collection_link": "https://go.postman.co/collection/46275516-9132e656-5394-4b13-b925-ecbfbf244f1a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Basic request (200)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "With query parameters (200)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Create data (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();\r",
+              "\r",
+              "// Validate raw body sent in the request, be it form-data or JSON\r",
+              "pm.test(\"`form` should contain the correct form data\", function () {\r",
+              "    pm.expect(json.form).to.be.an('object');\r",
+              "    pm.expect(json.form.foo1).to.eql('bar1');\r",
+              "    pm.expect(json.form.foo2).to.eql('bar2');\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "foo1",
+              "value": "bar1",
+              "type": "text"
+            },
+            {
+              "key": "foo2",
+              "value": "bar2",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/post",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "The tests in this request validate that the request body sent as form-data is valid."
+      },
+      "response": []
+    },
+    {
+      "name": "Negative scenario (404)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
